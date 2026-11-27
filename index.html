@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mammas hörna">
+<meta name="theme-color" content="#f4f1e8">
+<title>Mammas hörna</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="icon" href="ikon-192.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<!-- Mammas hörna – håller koll på mammas växter (när de ska vattnas) och hennes böcker. -->
+
+<!-- ===== Växter ===== -->
+<section id="växter" class="sida">
+  <header class="topp">
+    <h1>🌱 Mina växter</h1>
+    <div class="sammanfattning" id="växt-summa"></div>
+  </header>
+  <div id="växt-lista"></div>
+  <button class="plus" id="ny-växt" aria-label="Ny växt">+</button>
+</section>
+
+<!-- ===== En växt ===== -->
+<section id="växt" class="sida dold">
+  <header class="rad"><button class="tillbaka" data-gå="växter">‹ Tillbaka</button><button class="länk" id="ändra-växt">Ändra</button></header>
+  <div id="växt-info"></div>
+</section>
+
+<!-- ===== Ny / ändra växt ===== -->
+<section id="växtform" class="sida dold">
+  <header class="rad"><button class="tillbaka" id="avbryt-växt">‹ Avbryt</button></header>
+  <h1 id="växtform-rubrik">Ny växt</h1>
+  <label class="bildval" id="vf-bildval">
+    <input type="file" accept="image/*" id="vf-bild" hidden>
+    <span id="vf-bildvisning">📷<br><small>Lägg till bild</small></span>
+  </label>
+  <div class="fält"><span>Vad är det för växt?</span><div class="val" id="vf-sorter"></div></div>
+  <label class="fält"><span>Namn</span><input id="vf-namn" maxlength="40" placeholder="t.ex. Stora monsteran"></label>
+  <div class="fält"><span>Vattna var</span>
+    <div class="räknare"><button type="button" id="vf-minus">−</button><b id="vf-dagar">7</b><button type="button" id="vf-plus">+</button><span id="vf-dagtext">dag</span></div>
+  </div>
+  <div class="fält"><span>Var står den?</span><div class="val" id="vf-rum"></div></div>
+  <div class="fält" id="vf-senast-fält"><span>När vattnades den senast?</span><div class="val" id="vf-senast"></div></div>
+  <label class="fält"><span>Anteckning</span><textarea id="vf-anteckning" rows="2" maxlength="300" placeholder="t.ex. Fick den av mormor"></textarea></label>
+  <button class="stor" id="spara-växt">Spara</button>
+</section>
+
+<!-- ===== Böcker ===== -->
+<section id="böcker" class="sida dold">
+  <header class="topp">
+    <h1>📚 Mina böcker</h1>
+    <div class="sammanfattning" id="bok-summa"></div>
+  </header>
+  <div id="bok-lista"></div>
+  <button class="plus" id="ny-bok" aria-label="Ny bok">+</button>
+</section>
+
+<!-- ===== Ny / ändra bok ===== -->
+<section id="bokform" class="sida dold">
+  <header class="rad"><button class="tillbaka" id="avbryt-bok">‹ Avbryt</button></header>
+  <h1 id="bokform-rubrik">Ny bok</h1>
+  <label class="bildval bok" id="bf-bildval">
+    <input type="file" accept="image/*" id="bf-bild" hidden>
+    <span id="bf-bildvisning">📷<br><small>Bild på omslaget</small></span>
+  </label>
+  <label class="fält"><span>Titel</span><input id="bf-titel" maxlength="80" placeholder="Bokens namn"></label>
+  <label class="fält"><span>Författare</span><input id="bf-författare" maxlength="60" placeholder="Vem har skrivit den?"></label>
+  <div class="fält"><span>Läge</span><div class="val" id="bf-läge"></div></div>
+  <div class="fält" id="bf-sidor-fält"><span>Sidor</span>
+    <div class="sidrad"><input id="bf-sida" type="number" inputmode="numeric" min="0" placeholder="Läst"> <span>av</span> <input id="bf-sidor" type="number" inputmode="numeric" min="0" placeholder="Totalt"></div>
+  </div>
+  <div class="fält" id="bf-betyg-fält"><span>Betyg</span><div class="stjärnor" id="bf-betyg"></div></div>
+  <label class="fält"><span>Tankar om boken</span><textarea id="bf-anteckning" rows="3" maxlength="600" placeholder="Vad tyckte du?"></textarea></label>
+  <button class="stor" id="spara-bok">Spara</button>
+  <button class="farlig" id="ta-bort-bok">Ta bort boken</button>
+</section>
+
+<!-- ===== Flikar längst ner ===== -->
+<nav class="flikar" id="flikar">
+  <button data-flik="växter" class="vald">🌱<small>Växter</small></button>
+  <button data-flik="böcker">📚<small>Böcker</small></button>
+</nav>
+
+<!-- ===== Julhälsning (visas första gången) ===== -->
+<div class="täcke dold" id="hälsning">
+  <div class="ruta">
+    <h2 id="hälsning-rubrik"></h2>
+    <p id="hälsning-text"></p>
+    <button class="stor" id="hälsning-ok">Tack! 💚</button>
+  </div>
+</div>
+
+<!-- ===== Frågeruta ===== -->
+<div class="täcke dold" id="fråga">
+  <div class="ruta">
+    <p id="fråga-text"></p>
+    <input id="fråga-tal" type="number" inputmode="numeric" class="dold">
+    <div class="knapprad"><button id="fråga-nej">Avbryt</button><button id="fråga-ja" class="stor">OK</button></div>
+  </div>
+</div>
+
+<div class="toast dold" id="toast"><span id="toast-text"></span><button id="toast-ångra" class="dold">Ångra</button></div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+/* stil.css – utseendet för Mammas hörna */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+:root {
+  --bg: #f4f1e8; --kort: #fffdf7; --text: #2b2a26; --svag: #7a766b;
+  --grön: #3f8a4f; --ljusgrön: #dcefd9; --blå: #3b8fd9; --röd: #d9534f; --gul: #f0b429; --lila: #8a5cc2;
+}
+html, body { margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 17px; }
+body { padding: env(safe-area-inset-top) 16px calc(90px + env(safe-area-inset-bottom)); }
+button { font: inherit; color: inherit; border: none; background: none; cursor: pointer; }
+input, textarea { font: inherit; width: 100%; padding: 12px; border: 1px solid #d8d3c4; border-radius: 12px; background: #fff; color: var(--text); }
+h1 { font-size: 28px; margin: 18px 0 4px; }
+h2 { font-size: 19px; margin: 24px 0 10px; }
+.dold { display: none !important; }
+.topp { margin-bottom: 14px; }
+.sammanfattning { color: var(--svag); font-size: 16px; min-height: 20px; }
+.rad { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; }
+.tillbaka, .länk { color: var(--grön); font-weight: 600; padding: 8px 0; }
+
+/* Kort i listorna */
+.kort { display: flex; align-items: center; gap: 12px; background: var(--kort); border-radius: 18px; padding: 12px;
+  margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+.kort .bild { width: 64px; height: 64px; border-radius: 14px; flex: none; background: var(--ljusgrön);
+  display: flex; align-items: center; justify-content: center; font-size: 34px; overflow: hidden; }
+.kort .bild img { width: 100%; height: 100%; object-fit: cover; }
+.kort .mitt { flex: 1; min-width: 0; }
+.kort .namn { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kort .liten { color: var(--svag); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mätare { height: 8px; background: #ebe7da; border-radius: 4px; margin: 6px 0 4px; overflow: hidden; }
+.mätare div { height: 100%; border-radius: 4px; background: var(--blå); transition: width .4s; }
+.status { font-size: 14px; font-weight: 600; }
+.törstig .mätare div, .status.törstig { color: var(--röd); }
+.status.idag { color: #c77d00; }
+.status.bra, .status.snart { color: var(--grön); }
+.vattna { width: 58px; height: 58px; border-radius: 50%; background: #e3f0fb; font-size: 28px; flex: none; }
+.vattna.måste { background: var(--blå); box-shadow: 0 0 0 4px #bcdcf6; animation: puls 1.6s infinite; }
+@keyframes puls { 50% { transform: scale(1.07); } }
+.tomt { text-align: center; color: var(--svag); padding: 40px 10px; line-height: 1.5; }
+.tomt .stor-emoji { font-size: 64px; }
+
+/* Plus-knapp */
+.plus { position: fixed; right: 20px; bottom: calc(86px + env(safe-area-inset-bottom)); width: 62px; height: 62px;
+  border-radius: 50%; background: var(--grön); color: #fff; font-size: 36px; box-shadow: 0 4px 12px rgba(0,0,0,.2); }
+#böcker .plus { background: var(--lila); }
+
+/* Flikar */
+.flikar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; background: var(--kort);
+  border-top: 1px solid #e3dece; padding-bottom: env(safe-area-inset-bottom); }
+.flikar button { flex: 1; padding: 8px 0 10px; font-size: 26px; opacity: .45; }
+.flikar button small { display: block; font-size: 12px; font-weight: 600; }
+.flikar button.vald { opacity: 1; }
+
+/* Växtsidan */
+.stor-bild { width: 100%; aspect-ratio: 4/3; border-radius: 20px; background: var(--ljusgrön); overflow: hidden;
+  display: flex; align-items: center; justify-content: center; font-size: 100px; margin-top: 8px; }
+.stor-bild img { width: 100%; height: 100%; object-fit: cover; }
+.info-rad { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.bricka { background: var(--kort); border-radius: 20px; padding: 6px 12px; font-size: 14px; }
+.tips { background: #fff6dc; border-radius: 14px; padding: 12px; margin: 12px 0; line-height: 1.4; }
+.stor { display: block; width: 100%; background: var(--grön); color: #fff; font-weight: 700; padding: 16px;
+  border-radius: 16px; margin-top: 16px; font-size: 18px; }
+.stor.blå { background: var(--blå); }
+.farlig { display: block; width: 100%; color: var(--röd); padding: 14px; margin-top: 8px; }
+.dagbok { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.dagbok figure { margin: 0; position: relative; }
+.dagbok img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; }
+.dagbok figcaption { position: absolute; left: 4px; bottom: 4px; background: rgba(0,0,0,.55); color: #fff;
+  font-size: 11px; padding: 2px 6px; border-radius: 8px; }
+.ny-bild { aspect-ratio: 1; border: 2px dashed #c9c3b0; border-radius: 10px; display: flex; align-items: center;
+  justify-content: center; text-align: center; color: var(--svag); font-size: 13px; }
+.historik { background: var(--kort); border-radius: 14px; padding: 4px 14px; }
+.historik div { padding: 8px 0; border-bottom: 1px solid #eee9da; }
+.historik div:last-child { border: none; }
+
+/* Formulär */
+.fält { display: block; margin: 14px 0; }
+.fält > span { display: block; font-weight: 600; margin-bottom: 6px; }
+.val { display: flex; flex-wrap: wrap; gap: 8px; }
+.val button { background: var(--kort); border: 1px solid #ddd7c6; border-radius: 20px; padding: 8px 12px; font-size: 15px; }
+.val button.vald { background: var(--grön); color: #fff; border-color: var(--grön); }
+#bokform .val button.vald { background: var(--lila); border-color: var(--lila); }
+.räknare { display: flex; align-items: center; gap: 14px; }
+.räknare button { width: 46px; height: 46px; border-radius: 50%; background: var(--kort); border: 1px solid #ddd7c6; font-size: 24px; }
+.räknare b { font-size: 26px; min-width: 36px; text-align: center; }
+.bildval { display: flex; align-items: center; justify-content: center; width: 140px; height: 140px; margin: 10px auto;
+  border-radius: 24px; background: var(--kort); border: 2px dashed #c9c3b0; font-size: 40px; text-align: center;
+  overflow: hidden; color: var(--svag); cursor: pointer; }
+.bildval.bok { width: 110px; height: 160px; border-radius: 10px; }
+.bildval small { font-size: 13px; }
+.bildval img { width: 100%; height: 100%; object-fit: cover; }
+.sidrad { display: flex; align-items: center; gap: 8px; }
+.sidrad input { flex: 1; }
+.stjärnor { font-size: 34px; letter-spacing: 4px; }
+.stjärnor button { padding: 0 2px; filter: grayscale(1); opacity: .35; }
+.stjärnor button.på { filter: none; opacity: 1; }
+
+/* Böcker */
+.bok .bild { width: 50px; height: 72px; border-radius: 6px; font-size: 26px; color: #fff; font-weight: 800; }
+.bok .mätare div { background: var(--lila); }
+.uppdatera { background: #efe6fa; color: var(--lila); font-weight: 700; border-radius: 14px; padding: 10px 12px; font-size: 14px; flex: none; }
+.små-stjärnor { font-size: 13px; }
+.mål { background: var(--kort); border-radius: 18px; padding: 14px; margin-bottom: 6px; text-align: center; }
+.mål b { font-size: 40px; color: var(--lila); display: block; }
+
+/* Rutor ovanpå */
+.täcke { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center;
+  justify-content: center; padding: 24px; z-index: 10; }
+.ruta { background: var(--kort); border-radius: 22px; padding: 22px; width: 100%; max-width: 380px; line-height: 1.45; }
+.ruta h2 { margin-top: 0; }
+.knapprad { display: flex; gap: 10px; margin-top: 12px; }
+.knapprad button { flex: 1; padding: 14px; border-radius: 14px; background: #ebe7da; margin: 0; font-weight: 600; }
+#fråga-tal { margin-top: 6px; font-size: 22px; text-align: center; }
+.toast { position: fixed; left: 16px; right: 16px; bottom: calc(160px + env(safe-area-inset-bottom)); background: #2b2a26;
+  color: #fff; border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+  z-index: 20; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.toast button { color: #9fd3ff; font-weight: 700; }
